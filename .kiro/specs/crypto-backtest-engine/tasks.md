@@ -6,28 +6,28 @@ GMOコインAPIを活用した暗号資産バックテスト基盤のPhase 1実�
 
 ## Tasks
 
-- [ ] 1. Set up project structure and core interfaces
-  - [ ] 1.1 Create project directory structure and dependency configuration
+- [x] 1. Set up project structure and core interfaces
+  - [x] 1.1 Create project directory structure and dependency configuration
     - Create `src/` package with `__init__.py` for each module (`data_fetcher`, `data_store`, `strategy`, `engine`, `metrics`, `visualizer`, `config`)
     - Create `tests/` directory with `unit/`, `property/`, `integration/` subdirectories and `conftest.py`
     - Create `pyproject.toml` with dependencies: pandas, numpy, httpx, plotly, click, pyyaml, pyarrow, pytest, hypothesis, pytest-asyncio, pytest-cov
     - Create `config/` directory with `common.yaml` and `config/strategies/` subdirectory
     - _Requirements: 9.1, 9.2_
 
-  - [ ] 1.2 Define core data models, enums, and custom exception hierarchy
+  - [x] 1.2 Define core data models, enums, and custom exception hierarchy
     - Implement `Symbol` enum (BTC_JPY, ETH_JPY), `Interval` enum (5min, 15min), `SignalType` enum (BUY, SELL, HOLD)
     - Implement dataclasses: `Signal`, `Trade`, `BacktestConfig`, `BacktestResult`, `MetricsResult`, `FetchConfig`, `StoreConfig`, `CommonConfig`, `ParameterDef`
     - Implement custom exception hierarchy: `BacktestError`, `DataFetchError`, `RateLimitError`, `DataStoreError`, `CorruptedDataError`, `ConfigError`, `ValidationError`, `InsufficientDataError`
     - _Requirements: 3.2, 3.3, 3.4, 3.6, 5.7_
 
-  - [ ] 1.3 Define Strategy base class (abstract interface)
+  - [x] 1.3 Define Strategy base class (abstract interface)
     - Implement `BaseStrategy` ABC with abstract methods: `name()`, `parameters()`, `generate_signal(data)`
     - Implement concrete methods: `initialize(params)`, `to_dict()`, `from_dict(data)`
     - Add comprehensive docstrings explaining interface contract, input/output types, and usage examples
     - _Requirements: 4.1, 4.2, 4.6, 9.3, 9.4, 9.5_
 
-- [ ] 2. Implement Data Layer (Fetcher and Store)
-  - [ ] 2.1 Implement Data Store with Parquet persistence
+- [x] 2. Implement Data Layer (Fetcher and Store)
+  - [x] 2.1 Implement Data Store with Parquet persistence
     - Implement `DataStore` class with `save()`, `load()`, `get_available_range()`, `validate()` methods
     - Implement Parquet file storage with directory structure `data/{symbol}/{interval}/data.parquet`
     - Implement duplicate timestamp elimination on merge
@@ -35,19 +35,19 @@ GMOコインAPIを活用した暗号資産バックテスト基盤のPhase 1実�
     - Implement file corruption detection with error reporting
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6_
 
-  - [ ]* 2.2 Write property tests for Data Store round trip
+  - [x] 2.2 Write property tests for Data Store round trip
     - **Property 1: Data Store Round Trip**
     - **Validates: Requirements 2.1**
 
-  - [ ]* 2.3 Write property tests for Data Store deduplication
+  - [x] 2.3 Write property tests for Data Store deduplication
     - **Property 2: Data Deduplication on Merge**
     - **Validates: Requirements 2.3**
 
-  - [ ]* 2.4 Write property tests for Data Store date range filtering
+  - [x] 2.4 Write property tests for Data Store date range filtering
     - **Property 3: Date Range Filtering**
     - **Validates: Requirements 2.5**
 
-  - [ ] 2.5 Implement Data Fetcher with GMO Coin API integration
+  - [x] 2.5 Implement Data Fetcher with GMO Coin API integration
     - Implement `DataFetcher` class with `fetch()`, `_fetch_single_day()`, `_handle_rate_limit()` methods
     - Implement async HTTP calls using httpx to GMO Coin `/v1/klines` endpoint
     - Implement exponential backoff retry logic for rate limiting (HTTP 429)
@@ -55,59 +55,59 @@ GMOコインAPIを活用した暗号資産バックテスト基盤のPhase 1実�
     - Implement date range iteration for fetching multi-day data
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
 
-  - [ ]* 2.6 Write unit tests for Data Fetcher
+  - [x] 2.6 Write unit tests for Data Fetcher
     - Test API response parsing with mock responses
     - Test rate limit retry behavior
     - Test error handling and logging
     - _Requirements: 1.4, 1.5_
 
-- [ ] 3. Checkpoint - Ensure data layer tests pass
+- [x] 3. Checkpoint - Ensure data layer tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 4. Implement Strategy Layer
-  - [ ] 4.1 Implement SMA Crossover strategy
+- [x] 4. Implement Strategy Layer
+  - [x] 4.1 Implement SMA Crossover strategy
     - Implement `SmaCrossoverStrategy` class extending `BaseStrategy`
     - Implement golden cross (BUY) and dead cross (SELL) detection using short/long period SMAs
     - Implement `parameters()` method declaring short_period and long_period
     - Add docstring with parameter explanation, logic overview, and usage example
     - _Requirements: 4.3, 4.6, 9.5_
 
-  - [ ] 4.2 Implement Bollinger Bands strategy
+  - [x] 4.2 Implement Bollinger Bands strategy
     - Implement `BollingerBandsStrategy` class extending `BaseStrategy`
     - Implement lower band touch (BUY) and upper band touch (SELL) signal generation
     - Implement `parameters()` method declaring period and num_std
     - Add docstring with parameter explanation, logic overview, and usage example
     - _Requirements: 4.4, 4.6, 9.5_
 
-  - [ ] 4.3 Implement RSI Mean Reversion strategy
+  - [x] 4.3 Implement RSI Mean Reversion strategy
     - Implement `RsiMeanReversionStrategy` class extending `BaseStrategy`
     - Implement oversold (BUY) and overbought (SELL) signal generation
     - Implement `parameters()` method declaring period, oversold, overbought thresholds
     - Add docstring with parameter explanation, logic overview, and usage example
     - _Requirements: 4.5, 4.6, 9.5_
 
-  - [ ]* 4.4 Write property test for Strategy Signal Validity
+  - [x] 4.4 Write property test for Strategy Signal Validity
     - **Property 8: Strategy Signal Validity**
     - **Validates: Requirements 4.2**
 
-  - [ ]* 4.5 Write property test for SMA Crossover Signal Consistency
+  - [x] 4.5 Write property test for SMA Crossover Signal Consistency
     - **Property 9: SMA Crossover Signal Consistency**
     - **Validates: Requirements 4.3**
 
-  - [ ]* 4.6 Write property test for Bollinger Bands Signal Consistency
+  - [x] 4.6 Write property test for Bollinger Bands Signal Consistency
     - **Property 10: Bollinger Bands Signal Consistency**
     - **Validates: Requirements 4.4**
 
-  - [ ]* 4.7 Write property test for RSI Signal Consistency
+  - [x] 4.7 Write property test for RSI Signal Consistency
     - **Property 11: RSI Signal Consistency**
     - **Validates: Requirements 4.5**
 
-  - [ ]* 4.8 Write property test for Strategy Serialization Round Trip
+  - [x] 4.8 Write property test for Strategy Serialization Round Trip
     - **Property 12: Strategy Serialization Round Trip**
     - **Validates: Requirements 4.7**
 
-- [ ] 5. Implement Backtest Engine
-  - [ ] 5.1 Implement Backtest Engine core execution loop
+- [x] 5. Implement Backtest Engine
+  - [x] 5.1 Implement Backtest Engine core execution loop
     - Implement `BacktestEngine` class with `run()` method
     - Implement chronological time-series processing with look-ahead bias prevention (pass only data[:t] to strategy)
     - Implement `_execute_trade()` with fee and spread cost calculation
@@ -117,27 +117,27 @@ GMOコインAPIを活用した暗号資産バックテスト基盤のPhase 1実�
     - Design internal data structure for future multi-timeframe extension
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9_
 
-  - [ ]* 5.2 Write property test for Chronological Trade Execution
+  - [x] 5.2 Write property test for Chronological Trade Execution
     - **Property 4: Chronological Trade Execution**
     - **Validates: Requirements 3.1**
 
-  - [ ]* 5.3 Write property test for Trade Cost Calculation Invariant
+  - [x] 5.3 Write property test for Trade Cost Calculation Invariant
     - **Property 5: Trade Cost Calculation Invariant**
     - **Validates: Requirements 3.2, 3.3**
 
-  - [ ]* 5.4 Write property test for No Look-Ahead Bias
+  - [x] 5.4 Write property test for No Look-Ahead Bias
     - **Property 6: No Look-Ahead Bias**
     - **Validates: Requirements 3.5**
 
-  - [ ]* 5.5 Write property test for Complete Trade Records
+  - [x] 5.5 Write property test for Complete Trade Records
     - **Property 7: Complete Trade Records**
     - **Validates: Requirements 3.6**
 
-- [ ] 6. Checkpoint - Ensure engine and strategy tests pass
+- [x] 6. Checkpoint - Ensure engine and strategy tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 7. Implement Metrics Calculator
-  - [ ] 7.1 Implement Metrics Calculator
+- [x] 7. Implement Metrics Calculator
+  - [x] 7.1 Implement Metrics Calculator
     - Implement `MetricsCalculator` class with `calculate()`, `sharpe_ratio()`, `max_drawdown()`, `profit_factor()` methods
     - Implement win rate calculation (winning trades / total trades)
     - Implement average profit and average loss calculation
@@ -145,18 +145,18 @@ GMOコインAPIを活用した暗号資産バックテスト基盤のPhase 1実�
     - Handle zero-trade edge case: return `no_trades=True` with safe defaults, no division by zero
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7_
 
-  - [ ]* 7.2 Write property test for Metrics Calculation Correctness
+  - [x] 7.2 Write property test for Metrics Calculation Correctness
     - **Property 13: Metrics Calculation Correctness**
     - **Validates: Requirements 5.1, 5.2, 5.3, 5.4, 5.5, 5.6**
 
-  - [ ]* 7.3 Write unit tests for Metrics Calculator edge cases
+  - [x] 7.3 Write unit tests for Metrics Calculator edge cases
     - Test zero-trade scenario (no division by zero)
     - Test single-trade scenario
     - Test all-winning and all-losing trade scenarios
     - _Requirements: 5.7_
 
-- [ ] 8. Implement Config Manager
-  - [ ] 8.1 Implement Config Manager with YAML support
+- [x] 8. Implement Config Manager
+  - [x] 8.1 Implement Config Manager with YAML support
     - Implement `ConfigManager` class with `load_common()`, `load_strategy()`, `validate()`, `save()` methods
     - Implement YAML serialization/deserialization with `from_yaml()`, `to_yaml()` static methods
     - Implement validation logic: reject negative initial_capital, end_date before start_date, negative fee_rate, invalid symbol/interval
@@ -164,16 +164,16 @@ GMOコインAPIを活用した暗号資産バックテスト基盤のPhase 1実�
     - Create default `config/common.yaml` and `config/strategies/sma_crossover.yaml` template files
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
 
-  - [ ]* 8.2 Write property test for Config Validation Rejects Invalid Values
+  - [x] 8.2 Write property test for Config Validation Rejects Invalid Values
     - **Property 16: Config Validation Rejects Invalid Values**
     - **Validates: Requirements 7.4**
 
-  - [ ]* 8.3 Write property test for Config Serialization Round Trip
+  - [x] 8.3 Write property test for Config Serialization Round Trip
     - **Property 17: Config Serialization Round Trip**
     - **Validates: Requirements 7.6**
 
-- [ ] 9. Implement Visualizer (HTML Report)
-  - [ ] 9.1 Implement HTML Report Visualizer
+- [x] 9. Implement Visualizer (HTML Report)
+  - [x] 9.1 Implement HTML Report Visualizer
     - Implement `Visualizer` class with `generate_report()` and `compare_strategies()` methods
     - Implement `_plot_equity_curve()` using plotly for cumulative PnL chart
     - Implement `_plot_trades_on_chart()` plotting entry/exit points on price chart
@@ -183,19 +183,19 @@ GMOコインAPIを活用した暗号資産バックテスト基盤のPhase 1実�
     - Use filename convention: `{strategy}_{symbol}_{interval}_{start}_{end}_{timestamp}.html`
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6_
 
-  - [ ]* 9.2 Write property test for HTML Report Completeness
+  - [x] 9.2 Write property test for HTML Report Completeness
     - **Property 14: HTML Report Completeness and Self-Containedness**
     - **Validates: Requirements 6.1, 6.6**
 
-  - [ ]* 9.3 Write property test for Report Filename Convention
+  - [x] 9.3 Write property test for Report Filename Convention
     - **Property 15: Report Filename Convention**
     - **Validates: Requirements 6.4**
 
-- [ ] 10. Checkpoint - Ensure all module tests pass
+- [x] 10. Checkpoint - Ensure all module tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 11. Implement CLI and Integration
-  - [ ] 11.1 Implement CLI interface with click
+- [x] 11. Implement CLI and Integration
+  - [x] 11.1 Implement CLI interface with click
     - Implement `backtest run` command accepting `--strategy` and `--config` arguments
     - Implement `backtest fetch` command for data retrieval (symbol, interval, date range)
     - Wire CLI to engine pipeline: data load → simulation → metrics → report generation
@@ -203,14 +203,14 @@ GMOコインAPIを活用した暗号資産バックテスト基盤のPhase 1実�
     - Show helpful message when required data is missing
     - _Requirements: 8.1, 8.2, 8.3, 8.4_
 
-  - [ ]* 11.2 Write integration tests for CLI pipeline
+  - [x] 11.2 Write integration tests for CLI pipeline
     - Test full pipeline execution: CLI → Engine → Metrics → Visualizer
     - Test missing data scenario with helpful error message
     - Test invalid strategy/config argument handling
     - _Requirements: 8.1, 8.2, 8.3, 8.4_
 
-- [ ] 12. Create Hypothesis custom generators and test utilities
-  - [ ] 12.1 Implement Hypothesis custom generators
+- [x] 12. Create Hypothesis custom generators and test utilities
+  - [x] 12.1 Implement Hypothesis custom generators
     - Create `tests/generators.py` with OHLCV DataFrame generator (`ohlcv_dataframes`)
     - Create strategy parameter generators (`sma_params`, `bollinger_params`, `rsi_params`)
     - Create trade list generator (`trade_lists`)
@@ -218,15 +218,15 @@ GMOコインAPIを活用した暗号資産バックテスト基盤のPhase 1実�
     - Ensure generators respect data constraints (high >= low, sorted timestamps, valid ranges)
     - _Requirements: 4.7, 7.6_
 
-- [ ] 13. Create project documentation
-  - [ ] 13.1 Create README and strategy development guide
+- [x] 13. Create project documentation
+  - [x] 13.1 Create README and strategy development guide
     - Create `README.md` with setup instructions, execution examples, project structure overview
     - Document strategy interface specification (inputs, outputs, required methods)
     - Create strategy addition guide with step-by-step instructions
     - Create example strategy configuration files
     - _Requirements: 9.1, 9.3, 9.4_
 
-- [ ] 14. Final checkpoint - Ensure all tests pass
+- [x] 14. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
