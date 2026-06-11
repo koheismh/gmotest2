@@ -1,0 +1,14 @@
+backtest:
+  initial_capital: 1000000  # JPY
+  symbol: BTC_JPY
+  interval: 5min
+  start_date: "2024-01-01"
+  end_date: "2024-06-30"
+  fee_rate: 0.0005  # 0.05%
+  spread: 100       # JPY
+
+data:
+  base_dir: "./data"
+
+report:
+  output_dir: "./reports"

@@ -1,0 +1,5 @@
+strategy:
+  name: sma_crossover
+  parameters:
+    short_period: 5
+    long_period: 20

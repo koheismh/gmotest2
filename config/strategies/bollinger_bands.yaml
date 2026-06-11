@@ -1,0 +1,5 @@
+strategy:
+  name: bollinger_bands
+  parameters:
+    period: 20
+    num_std: 2.0

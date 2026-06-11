@@ -1,0 +1,6 @@
+strategy:
+  name: rsi_mean_reversion
+  parameters:
+    period: 14
+    oversold: 30.0
+    overbought: 70.0
