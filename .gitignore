@@ -7,9 +7,7 @@ build/
 .venv/
 venv/
 
-# Data & Reports (generated at runtime)
-data/
-reports/
+# Reports are kept in git for reference
 
 # IDE
 .idea/
